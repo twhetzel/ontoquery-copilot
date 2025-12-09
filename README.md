@@ -1,5 +1,5 @@
 # OntoQuery Copilot (Text-to-SPARQL Agent)
-A tiny Streamlit app that converts natural language questions into **SPARQL** (SELECT-only) and runs them against the **Wikidata** public SPARQL endpoint. Built to be publicly shareable and easy to extend to private endpoints.
+A Streamlit app that converts natural language questions into **SPARQL** (SELECT-only) and runs them against the **Wikidata** public SPARQL endpoint. Built to be publicly shareable and easy to extend to private endpoints.
 
 
 ### Features

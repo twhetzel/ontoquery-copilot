@@ -1,0 +1,55 @@
+examples:
+  - name: "Diseases with OMIM IDs (10)"
+    question: "List 10 human diseases that have an OMIM ID."
+    sparql: |
+      PREFIX wd: <http://www.wikidata.org/entity/>
+      PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+      PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+      SELECT ?disease ?diseaseLabel ?omim WHERE {
+        ?disease wdt:P31/wdt:P279* wd:Q12136 ;
+                 wdt:P492 ?omim ;
+                 rdfs:label ?diseaseLabel .
+        FILTER(LANGMATCHES(LANG(?diseaseLabel), "en"))
+      }
+      LIMIT 10
+
+  - name: "BRCA1 identifiers"
+    question: "Show the HGNC and Entrez Gene IDs for BRCA1."
+    sparql: |
+      PREFIX wd: <http://www.wikidata.org/entity/>
+      PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+      SELECT ?hgnc ?entrez WHERE {
+        VALUES ?gene { wd:Q227339 }
+        ?gene wdt:P354 ?hgnc . # HGNC ID
+        ?gene wdt:P351 ?entrez . # Entrez Gene ID
+      }
+      LIMIT 5
+
+  - name: "Drugs with ChEMBL IDs"
+    question: "List 20 drugs that have a ChEMBL ID."
+    sparql: |
+      PREFIX wd: <http://www.wikidata.org/entity/>
+      PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+      PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+      SELECT ?drug ?drugLabel ?chembl WHERE {
+        ?drug wdt:P31/wdt:P279* wd:Q12140 ; # drug or subclass
+              wdt:P592 ?chembl ; # ChEMBL ID
+              rdfs:label ?drugLabel .
+        FILTER(LANGMATCHES(LANG(?drugLabel), "en"))
+      }
+      LIMIT 20
+
+  - name: "Diseases with associated genes (small demo)"
+    question: "List a few diseases and any associated genes (if available)."
+    sparql: |
+      PREFIX wd: <http://www.wikidata.org/entity/>
+      PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+      PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+      SELECT ?disease ?diseaseLabel ?gene ?geneLabel WHERE {
+        ?disease wdt:P31/wdt:P279* wd:Q12136 ;
+                 rdfs:label ?diseaseLabel .
+        OPTIONAL { ?disease wdt:P2293 ?gene . } # genetic association
+        OPTIONAL { ?gene rdfs:label ?geneLabel . FILTER(LANGMATCHES(LANG(?geneLabel), "en")) }
+        FILTER(LANGMATCHES(LANG(?diseaseLabel), "en"))
+      }
+      LIMIT 20
